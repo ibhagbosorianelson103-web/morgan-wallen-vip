@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morgan Wallen | VIP Meet & Greet Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* ==========================================
+         CHANGE THIS URL TO YOUR CELEBRITY IMAGE
+         Example: url('morgan-wallen.jpg')
+      ========================================== */
+      --bg-image: url('./image/WhatsApp\ Image\ 2026-12-31\ at\ 01.30.05\ \(1\).jpeg');
+
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --bg-dark: #0a0a0d;
+      --card-bg: rgba(12, 11, 12, 0.72);
+      --card-border: rgba(212, 175, 55, 0.28);
+      --text-main: #f5f5f7;
+      --text-muted: #b8b8c2;
+    }
+
+
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed fixed background image */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      z-index: -2;
+      filter: contrast(1.05) brightness(0.9);
+    }
+
+    /* Dark luxury gradient overlay on top of the background image */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top center, rgba(212, 175, 55, 0.14), transparent 55%),
+        linear-gradient(
+          to bottom,
+          rgba(8, 6, 10, 0.50) 0%,
+          rgba(67, 67, 70, 0.82) 35%,
+          rgba(89, 89, 97, 0.96) 100%
+        );
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    /* Main content container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--card-border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 10%, var(--gold-light) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto 0;
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 26px 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 14px 36px rgba(212, 175, 55, 0.18);
+    }
+
+    .card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(18, 18, 24, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0a0a0d;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .package-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .card.featured .package-name {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .price-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .select-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .select-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+    }
+
+    .card.selected .select-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0a0a0d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Contact / How to Express Interest Box */
+    .contact-section {
+      background: rgba(15, 15, 20, 0.82);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-section h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-section p {
+      max-width: 720px;
+      margin: 0 auto 14px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .selected-display {
+      display: inline-block;
+      margin: 10px 0 22px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .email-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin: 8px 0 24px;
+    }
+
+    .email-address {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0a0a0d;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .disclaimer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: #9696a3;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: #80808d;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 16px 60px;
+      }
+      .contact-section {
+        padding: 28px 20px;
+      }
+      .card-header {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .price-label {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Image & Dark Gradient Overlay -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header>
+      <span class="eyebrow">Exclusive Experiences</span>
+      <h1>Morgan Wallen</h1>
+      <p class="subtitle">VIP Meet &amp; Greet Packages</p>
+      <div class="divider"></div>
+    </header>
+
+    <!-- Packages Grid -->
+    <section class="packages-grid" aria-label="VIP Packages">
+      <div class="card" onclick="selectPackage(this, 'Personal Meet & Greet', '$3500')">
+        <div class="card-header">
+          <div class="package-name">Personal Meet &amp; Greet</div>
+          <div>
+            <span class="price">$3,500</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Photo Opportunity', '$1350')">
+        <div class="card-header">
+          <div class="package-name">Photo Opportunity</div>
+          <div>
+            <span class="price">$1,350</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Autograph Session', '$800')">
+        <div class="card-header">
+          <div class="package-name">Autograph Session</div>
+          <div>
+            <span class="price">$800</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Private Conversation', '$2500')">
+        <div class="card-header">
+          <div class="package-name">Private Conversation</div>
+          <div>
+            <span class="price">$2,500</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'VIP Dinner Experience', '$2750')">
+        <div class="card-header">
+          <div class="package-name">VIP Dinner Experience</div>
+          <div>
+            <span class="price">$2,750</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Backstage Access', '$1000')">
+        <div class="card-header">
+          <div class="package-name">Backstage Access</div>
+          <div>
+            <span class="price">$1,000</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Personalised VIP Gift', '$800')">
+        <div class="card-header">
+          <div class="package-name">Personalised VIP Gift</div>
+          <div>
+            <span class="price">$800</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Personal Video Greeting', '$500')">
+        <div class="card-header">
+          <div class="package-name">Personal Video Greeting</div>
+          <div>
+            <span class="price">$500</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <div class="card" onclick="selectPackage(this, 'Private Q&A Session', '$3700')">
+        <div class="card-header">
+          <div class="package-name">Private Q&amp;A Session</div>
+          <div>
+            <span class="price">$3,700</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Experience</button>
+      </div>
+
+      <!-- Featured Combined Package -->
+      <div class="card featured" onclick="selectPackage(this, 'VIP Platinum Experience (combined package)', '$7000')">
+        <span class="badge">Ultimate All-Access</span>
+        <div class="card-header">
+          <div class="package-name">VIP Platinum Experience (combined package)</div>
+          <div>
+            <span class="price">$7,000</span>
+            <span class="price-label">Suggested Price</span>
+          </div>
+        </div>
+        <button type="button" class="select-btn">Select Platinum Package</button>
+      </div>
+    </section>
+
+    <!-- How to Express Interest -->
+    <section class="contact-section" id="contact">
+      <h2>How to Express Interest</h2>
+      <p>
+        Anyone interested should select their preferred experience or package above. Once you have made your choice, contact:
+      </p>
+
+      <div class="selected-display" id="selectedDisplay">
+        Selected: None yet — click any package above
+      </div>
+
+      <div>
+        <div class="email-box">
+          <span class="email-address" id="emailText">official.event.organizers.00@gmail.com</span>
+          <a id="mailtoBtn" class="btn-primary" href="mailto:official.event.organizers.00@gmail.com?subject=VIP%20Meet%20%26%20Greet%20Inquiry">Send Email</a>
+          <button type="button" class="btn-secondary" onclick="copyEmail(this)">Copy Email</button>
+        </div>
+      </div>
+
+      <p>
+        The organiser should then provide written confirmation of availability, the final price, and independently verifiable booking details before any payment is made.
+      </p>
+
+      <div class="disclaimer">
+        All experiences are subject to actual availability and organiser authorisation.
+      </div>
+    </section>
+
+    <footer>
+      &copy; Morgan Wallen VIP Meet &amp; Greet Experiences
+    </footer>
+  </main>
+
+  <script>
+    const organizerEmail = 'official.event.organizers.00@gmail.com';
+
+    function selectPackage(card, name, price) {
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.remove('selected');
+        const btn = c.querySelector('.select-btn');
+        if (btn) {
+          btn.textContent = c.classList.contains('featured')
+            ? 'Select Platinum Package'
+            : 'Select Experience';
+        }
+      });
+
+      card.classList.add('selected');
+      const activeBtn = card.querySelector('.select-btn');
+      if (activeBtn) activeBtn.textContent = 'Selected ✓';
+
+      document.getElementById('selectedDisplay').textContent =
+        `Selected: ${name} (${price})`;
+
+      const subject = encodeURIComponent(`Inquiry: ${name} (${price})`);
+      const body = encodeURIComponent(
+        `Hello,\n\nI would like to express interest in the "${name}" VIP package (suggested price: ${price}).\n\nPlease share written confirmation of availability, the final price, and independently verifiable booking details.\n\nThank you.`
+      );
+      document.getElementById('mailtoBtn').href =
+        `mailto:${organizerEmail}?subject=${subject}&body=${body}`;
+    }
+
+    function copyEmail(button) {
+      navigator.clipboard.writeText(organizerEmail).then(() => {
+        const original = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
